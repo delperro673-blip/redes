@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acceso | Control Motor DC</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+<body>
+  <main class="card loginCard">
+
+    <header class="top loginTop">
+      <div>
+        <p class="tag">Raspberry Pi 4 + Arduino</p>
+        <h1>Acceso al sistema</h1>
+        <p class="subtitle">
+          Plataforma web para el control de un motor DC con encoder.
+        </p>
+      </div>
+
+      <div class="status">Flask login</div>
+    </header>
+
+    <section class="controls">
+      <form method="POST" action="/login" class="loginForm">
+
+        <div class="row">
+          <label for="username">Usuario</label>
+          <input 
+            id="username" 
+            name="username" 
+            type="text" 
+            placeholder="Ingresa tu usuario"
+            autocomplete="username"
+            required 
+          />
+        </div>
+
+        <div class="row">
+          <label for="password">Contraseña</label>
+          <input 
+            id="password" 
+            name="password" 
+            type="password" 
+            placeholder="Ingresa tu contraseña"
+            autocomplete="current-password"
+            required 
+          />
+        </div>
+
+        <div class="row row2 loginButton">
+          <button class="btn btnGiro1" type="submit">Entrar</button>
+        </div>
+
+        {% if error %}
+          <p class="hint errorText">{{ error }}</p>
+        {% else %}
+          <p class="hint">
+            Ingresa tus credenciales para acceder al panel de control.
+          </p>
+        {% endif %}
+
+      </form>
+    </section>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Control Motor DC</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+<body>
+  <main class="card">
+
+    <header class="top">
+      <div>
+        <p class="tag">Raspberry Pi 4 + Arduino + Encoder</p>
+        <h1>Control de Motor DC</h1>
+        <p class="subtitle">
+          Panel web para controlar el sentido de giro, detener el motor y reiniciar el conteo de vueltas.
+        </p>
+      </div>
+
+      <div class="topActions">
+        <div class="status" id="status">Listo</div>
+        <a class="btn btnSalir" href="/logout">Salir</a>
+      </div>
+    </header>
+
+    <section class="dashboard">
+
+      <article class="metric">
+        <span class="metricLabel">Estado del motor</span>
+        <strong id="estadoMotor">Detenido</strong>
+      </article>
+
+      <article class="metric">
+        <span class="metricLabel">Comando actual</span>
+        <strong id="comandoActual">0</strong>
+      </article>
+
+      <article class="metric">
+        <span class="metricLabel">Vueltas</span>
+        <strong id="vueltas">0.00</strong>
+      </article>
+
+    </section>
+
+    <section class="controls">
+
+      <div class="sectionTitle">
+        <h2>Panel de control</h2>
+        <p>Selecciona una acción para enviar el comando al Arduino.</p>
+      </div>
+
+      <div class="motorButtons">
+        <button id="btnGiro1" class="btn btnGiro1">
+          Giro lado 1
+        </button>
+
+        <button id="btnParar" class="btn btnParar">
+          Detener
+        </button>
+
+        <button id="btnGiro2" class="btn btnGiro2">
+          Giro lado 2
+        </button>
+
+        <button id="btnReset" class="btn btnReset">
+          Reset vueltas
+        </button>
+      </div>
+
+      <p class="hint">
+        Comandos enviados al Arduino:
+        <b>1</b> = giro lado 1,
+        <b>0</b> = detener,
+        <b>2</b> = giro lado 2,
+        <b>R</b> = reiniciar vueltas.
+      </p>
+
+      <div class="monitorBox">
+        <h3>Respuesta del sistema</h3>
+        <pre id="respuesta">Esperando comando...</pre>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
